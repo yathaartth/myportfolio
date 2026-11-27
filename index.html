@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yatharth Mishra | Home</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
@@ -22,15 +24,20 @@
     <nav class="navbar">
         <a href="index.html" class="brand">
             <div class="logo">
-                <img src="images/logobgless.png" alt="Yatharth Mishra Logo">
+                <img src="images/logo-nav.png" alt="Yatharth Mishra Logo">
             </div>
         </a>
 
-        <button class="nav-toggle" aria-label="Toggle navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <div class="nav-actions">
+            <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Switch theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="nav-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
 
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
@@ -81,23 +88,10 @@
             </div>
 
             <div class="hero-image">
-                <div class="profile-water-container">
-                    <!-- Ambient Glow Behind Card -->
+                <div class="portrait-frame">
                     <div class="hero-ambient-glow"></div>
-                    <!-- Rotating gradient border glow -->
-                    <div class="logo-border-ring"></div>
-                    <!-- Main glass frame card -->
                     <div class="logo-glass-card">
                         <img src="images/logo.png" alt="Yatharth Mishra">
-                    </div>
-                    <!-- Water ripple rings on hover -->
-                    <div class="water-ripple-rings">
-                        <span class="ring-1"></span>
-                        <span class="ring-2"></span>
-                        <span class="ring-3"></span>
-                        <span class="ring-4"></span>
-                        <span class="ring-5"></span>
-                        <span class="ring-6"></span>
                     </div>
                 </div>
             </div>
@@ -105,91 +99,75 @@
 
         <!-- Intro Overview -->
         <section class="home-overview reveal delay-1">
-            <div class="overview-window-card">
-                <div class="overview-window-header">
-                    <div class="window-controls">
-                        <span class="ctrl-dot"></span>
-                        <span class="ctrl-dot"></span>
-                        <span class="ctrl-dot"></span>
-                    </div>
-                    <span class="window-title-text"><i class="fas fa-terminal"></i> journey.config</span>
+            <div class="overview-editorial-card">
+                <div class="overview-kicker">
+                    <span class="kicker-rule"></span>
+                    <span>Overview</span>
                 </div>
-                <div class="overview-window-body">
-                    <div class="overview-prompt-line">
-                        <span class="terminal-prompt">&gt;</span>
-                        <h2 class="overview-title">Where Ideas Evolve Into Real-World Code<span
-                                class="terminal-cursor">_</span></h2>
-                    </div>
-                    <p class="overview-text">
-                        Every project starts with curiosity.
-                        This portfolio showcases my journey as a Computer Science undergraduate who enjoys learning new
-                        technologies,
-                        experimenting with ideas, and continuously improving through hands-on experience.
-                        As I learn, build, and grow, this portfolio evolves alongside me.
-                    </p>
-                </div>
+                <h2 class="overview-title">Turning curiosity into dependable software</h2>
+                <p class="overview-text">
+                    As a Computer Science undergraduate, I focus on learning fundamentals deeply and applying them
+                    to practical builds. From systems programming to web interfaces, this space documents my projects,
+                    academic milestones, and steady progression as an engineer.
+                </p>
             </div>
         </section>
 
-        <!-- Philosophy Quick Links -->
+        <!-- Core Focus Cards -->
         <section class="quick-links">
-            <div class="quick-card card-building reveal delay-1">
+            <div class="quick-card reveal delay-1">
                 <div class="card-top-indicator"></div>
                 <div class="card-header-row">
-                    <div class="card-icon-wrap cyan">
+                    <div class="card-icon-wrap">
                         <i class="fas fa-cubes"></i>
                     </div>
-                    <span class="card-watermark">01</span>
+                    <span class="card-index">01</span>
                 </div>
                 <h3>Building</h3>
                 <p>
-                    I enjoy transforming ideas into practical projects.
-                    Whether it's developing responsive websites, experimenting with programming concepts, or solving
-                    real-world problems, building helps me strengthen both my technical and creative thinking.
+                    Turning concepts into working software—whether responsive web applications, Python tools,
+                    or retrieval-based systems—sharpens both engineering rigor and design sense.
                 </p>
             </div>
 
-            <div class="quick-card card-learning reveal delay-2">
+            <div class="quick-card reveal delay-2">
                 <div class="card-top-indicator"></div>
                 <div class="card-header-row">
-                    <div class="card-icon-wrap purple">
+                    <div class="card-icon-wrap">
                         <i class="fas fa-book-open"></i>
                     </div>
-                    <span class="card-watermark">02</span>
+                    <span class="card-index">02</span>
                 </div>
                 <h3>Learning</h3>
                 <p>
-                    Technology evolves every day, and so do I.
-                    Alongside my B.Tech in Computer Science Engineering,
-                    I continuously learn Java, Python, C, C++, web development, and modern software tools through
-                    courses and self-learning.
+                    Alongside my B.Tech in Computer Science Engineering, I steadily deepen my command of
+                    Java, Python, C, C++, and core data structures through coursework and independent study.
                 </p>
             </div>
 
-            <div class="quick-card card-growing reveal delay-3">
+            <div class="quick-card reveal delay-3">
                 <div class="card-top-indicator"></div>
                 <div class="card-header-row">
-                    <div class="card-icon-wrap emerald">
-                        <i class="fas fa-seedling"></i>
+                    <div class="card-icon-wrap">
+                        <i class="fas fa-compass"></i>
                     </div>
-                    <span class="card-watermark">03</span>
+                    <span class="card-index">03</span>
                 </div>
-                <h3>Growing</h3>
+                <h3>Consistency</h3>
                 <p>
-                    Growth comes from consistency.
-                    Every challenge teaches something new, every project improves my confidence, and every experience
-                    brings me one step closer to becoming a well-rounded software engineer.
+                    Progress is built through deliberate practice. Each project, bug, and code review
+                    adds clarity and prepares me for larger engineering challenges ahead.
                 </p>
             </div>
         </section>
 
-        <!-- Minimal Classy Quote Section -->
+        <!-- Editorial Quote Section -->
         <section class="home-quote-section reveal">
             <div class="quote-minimal-ambient"></div>
             <div class="quote-minimal-container">
                 <span class="quote-minimal-icon" aria-hidden="true">&ldquo;</span>
                 <blockquote class="quote-minimal-text">
-                    Driven by curiosity, strengthened through learning, and inspired by building.
+                    Driven by curiosity, grounded in fundamentals, and measured by what we build.
                 </blockquote>
                 <div class="quote-accent-rule"></div>
             </div>

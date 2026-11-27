@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yatharth Mishra | Resume</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <!-- Mozilla PDF.js for Universal Mobile & Desktop In-Browser PDF Rendering -->
@@ -24,15 +26,20 @@
     <nav class="navbar">
         <a href="index.html" class="brand">
             <div class="logo">
-                <img src="images/logobgless.png" alt="Yatharth Mishra Logo">
+                <img src="images/logo-nav.png" alt="Yatharth Mishra Logo">
             </div>
         </a>
 
-        <button class="nav-toggle" aria-label="Toggle navigation menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <div class="nav-actions">
+            <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Switch theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="nav-toggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
 
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
@@ -53,7 +60,8 @@
         <!-- Action Bar with Download, New Tab and View Switcher -->
         <section class="resume-toolbar reveal">
             <div class="resume-toolbar-left">
-                <a href="resume.pdf" download="Yatharth_Mishra_Resume.pdf" class="resume-action-btn primary" id="btn-download-resume">
+                <a href="resume.pdf" download="Yatharth_Mishra_Resume.pdf" class="resume-action-btn primary"
+                    id="btn-download-resume">
                     <i class="fas fa-file-download"></i> Download PDF
                 </a>
                 <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-action-btn secondary">
@@ -102,7 +110,8 @@
                     <span>Loading Official Resume...</span>
                 </div>
 
-                <div id="pdf-render-area" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+                <div id="pdf-render-area"
+                    style="width: 100%; display: flex; flex-direction: column; align-items: center;">
                     <!-- High-DPI Canvas is dynamically appended or rendered here -->
                 </div>
 
@@ -115,7 +124,8 @@
                         <a href="resume.pdf" class="resume-action-btn primary" download="Yatharth_Mishra_Resume.pdf">
                             <i class="fas fa-file-download"></i> Download PDF
                         </a>
-                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-action-btn secondary">
+                        <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
+                            class="resume-action-btn secondary">
                             <i class="fas fa-external-link-alt"></i> Open in New Tab
                         </a>
                     </div>
@@ -135,10 +145,12 @@
                 </div>
 
                 <div class="resume-contact-bar">
-                    <a href="https://github.com/yathaartth" target="_blank" rel="noopener noreferrer" class="resume-contact-item">
+                    <a href="https://github.com/yathaartth" target="_blank" rel="noopener noreferrer"
+                        class="resume-contact-item">
                         <i class="fab fa-github"></i> github.com/yathaartth
                     </a>
-                    <a href="https://www.linkedin.com/in/yatharth-mishra-786a95378/" target="_blank" rel="noopener noreferrer" class="resume-contact-item">
+                    <a href="https://www.linkedin.com/in/yatharth-mishra-786a95378/" target="_blank"
+                        rel="noopener noreferrer" class="resume-contact-item">
                         <i class="fab fa-linkedin"></i> LinkedIn
                     </a>
                     <span class="resume-contact-item">
@@ -150,7 +162,9 @@
             <article class="resume-section">
                 <h3 class="resume-section-heading"><i class="fas fa-bullseye"></i> Objective</h3>
                 <p class="resume-summary-text">
-                    I am a motivated and enthusiastic first-year undergraduate student with a strong interest in new gen technology and AI. Eager to gain hands-on experience, contribute to impactful projects, and grow in a dynamic learning environment. Currently also serving as a member of the Astronomy Club of MIT BLR.
+                    I am a motivated and enthusiastic first-year undergraduate student with a strong interest in new gen
+                    technology and AI. Eager to gain hands-on experience, contribute to impactful projects, and grow in
+                    a dynamic learning environment. Currently also serving as a member of the Astronomy Club of MIT BLR.
                 </p>
             </article>
 
@@ -161,7 +175,9 @@
                         <h4 class="resume-entry-title">Manipal Institute of Technology &bull; Bengaluru</h4>
                         <span class="resume-entry-date">2025 &ndash; 2029 (Expected)</span>
                     </div>
-                    <p class="resume-entry-org">Bachelor of Technology in Computer Science Engineering &bull; <strong>CGPA: 8.55[GPA]</strong></p>
+                    <p class="resume-entry-org">Bachelor of Technology in Computer Science Engineering &bull;
+                        <strong>CGPA: 8.55</strong>
+                    </p>
                 </div>
 
                 <div class="resume-entry">
@@ -169,7 +185,8 @@
                         <h4 class="resume-entry-title">Prabhat Senior Secondary Public School &bull; Kanpur</h4>
                         <span class="resume-entry-date">2024</span>
                     </div>
-                    <p class="resume-entry-org">CBSE Class XII &bull; <strong>Score: 91.2%</strong> &bull; School Rank 1</p>
+                    <p class="resume-entry-org">CBSE Class XII &bull; <strong>Score: 91.2%</strong> &bull; School Rank 1
+                    </p>
                 </div>
 
                 <div class="resume-entry">
@@ -186,14 +203,16 @@
                 <div class="resume-projects-grid">
                     <div class="resume-project-card">
                         <h4><i class="fas fa-globe"></i> Personal Portfolio Website</h4>
-                        <p>Designed and built a full-stack personal portfolio showcasing web engineering projects, glassmorphic design, and responsive interfaces.</p>
-                        <small style="color: var(--accent-cyan);">HTML5, CSS3, JavaScript (ES6+)</small>
+                        <p>Designed and built a personal portfolio showcasing web engineering projects, responsive
+                            interfaces, and academic milestones.</p>
+                        <small class="resume-tech-stack">HTML5, CSS3, JavaScript (ES6+)</small>
                     </div>
 
                     <div class="resume-project-card">
                         <h4><i class="fas fa-brain"></i> Anvay RAG AI Assistant</h4>
-                        <p>An intelligent Retrieval-Augmented Generation (RAG) assistant built to enhance LLM knowledge retrieval with semantic vector search.</p>
-                        <small style="color: var(--accent-cyan);">Python, LLMs, Vector Search, Embeddings</small>
+                        <p>An intelligent Retrieval-Augmented Generation (RAG) assistant built to enhance LLM knowledge
+                            retrieval with semantic vector search.</p>
+                        <small class="resume-tech-stack">Python, LLMs, Vector Search, Embeddings</small>
                     </div>
                 </div>
             </article>
@@ -229,7 +248,8 @@
 
     <footer class="footer">
         <p id="cprt"><b>Copyright © 2026 Yatharth Mishra. All rights reserved.</b></p>
-        <p>All content on this website, including text, graphics, and design, is the intellectual property of Yatharth Mishra unless otherwise stated.</p>
+        <p>All content on this website, including text, graphics, and design, is the intellectual property of Yatharth
+            Mishra unless otherwise stated.</p>
         <p id="fts">Privacy Policy | Terms of Use | Legal | Site Map</p>
         <p id="ind">भारत</p>
     </footer>

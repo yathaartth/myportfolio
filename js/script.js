@@ -1,8 +1,46 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // 0. Theme Toggle (Light Ivory/Mauve <-> Dark Royal Blue/Gold)
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const rootEl = document.documentElement;
+    const navLogoImg = document.querySelector('.navbar .logo img');
+    const heroLogoImg = document.querySelector('.portrait-frame .logo-glass-card img');
+
+    function applyTheme(theme) {
+        if (theme === 'dark') {
+            rootEl.setAttribute('data-theme', 'dark');
+            if (themeToggleBtn) {
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                themeToggleBtn.setAttribute('title', 'Switch to Light Mode');
+            }
+            if (navLogoImg) navLogoImg.setAttribute('src', 'images/logobgless.png');
+            if (heroLogoImg) heroLogoImg.setAttribute('src', 'images/logobgless.png');
+        } else {
+            rootEl.removeAttribute('data-theme');
+            if (themeToggleBtn) {
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                themeToggleBtn.setAttribute('title', 'Switch to Royal Blue Dark Mode');
+            }
+            if (navLogoImg) navLogoImg.setAttribute('src', 'images/logo-nav.png');
+            if (heroLogoImg) heroLogoImg.setAttribute('src', 'images/logo.png');
+        }
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+    applyTheme(savedTheme);
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = rootEl.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            localStorage.setItem('portfolio-theme', nextTheme);
+            applyTheme(nextTheme);
+        });
+    }
+
     // 1. Navbar Active Link Highlight based on Current Page
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';
     const navLinks = document.querySelectorAll('.nav-links a');
-    
+
     navLinks.forEach(link => {
         const href = link.getAttribute('href');
         if (href === currentPath || (currentPath === '' && href === 'index.html')) {
@@ -92,14 +130,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. Spotlight Pointer Glow Effect & 3D Tilt on Glass Cards (Desktop only)
     const spotlightCards = document.querySelectorAll('.quick-card, .skill-card, .project-card, .social-card, .about-section, .learning-box, .contact-form-card, .timeline-content, .cert-card, .badge-card, .cert-stat-card, .resume-project-card, .resume-skill-category, .featured-blog-card, .blog-card');
-    
+
     if (window.innerWidth > 900) {
         spotlightCards.forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-                
+
                 card.style.setProperty('--mouse-x', `${x}px`);
                 card.style.setProperty('--mouse-y', `${y}px`);
 
@@ -107,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const centerY = rect.height / 2;
                 const rotateX = ((y - centerY) / centerY) * -4;
                 const rotateY = ((x - centerX) / centerX) * 4;
-                
+
                 card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
             });
 
@@ -117,10 +155,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Modern Kinetic Role Rotator in Hero Section
+    // 6. Racing-Alphabets Role Rotator in Hero Section
     const roleRotator = document.getElementById('hero-role-rotator');
     if (roleRotator) {
         const slides = roleRotator.querySelectorAll('.role-item, .role-slide');
+        slides.forEach(slide => {
+            const chars = Array.from(slide.textContent.trim());
+            slide.innerHTML = chars
+                .map((ch, idx) => {
+                    if (ch === ' ') {
+                        return '<span class="role-space">&nbsp;</span>';
+                    }
+                    return `<span class="role-char" style="transition-delay: ${idx * 18}ms">${ch}</span>`;
+                })
+                .join('');
+        });
         if (slides.length > 1) {
             let currentIndex = 0;
             setInterval(() => {
@@ -136,8 +185,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 setTimeout(() => {
                     currentSlide.classList.remove('leaving');
-                }, 650);
-            }, 3200);
+                }, 950);
+            }, 3800);
         }
     }
 
@@ -214,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Universal Smooth Scrolling for Internal Anchor Links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
             if (targetId && targetId !== '#') {
                 const targetEl = document.querySelector(targetId);
@@ -377,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="cert-preview-card">
                             <div class="cert-preview-watermark"><i class="fas fa-award"></i></div>
                             <span class="cert-verified-pill" style="margin-bottom: 16px;"><i class="fas fa-check-shield"></i> Official Credential Verification</span>
-                            <h3 style="font-size: 1.5rem; color: #ffffff; margin-bottom: 8px;">${title}</h3>
+                            <h3 style="font-size: 1.5rem; color: #241e20; margin-bottom: 8px;">${title}</h3>
                             <p style="color: var(--accent-cyan); font-weight: 700; font-size: 1.1rem; margin-bottom: 18px;">${org}</p>
                             
                             <div class="cert-meta-row" style="justify-content: center; margin-bottom: 22px;">
@@ -388,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div style="margin-bottom: 24px;">
                                 <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 10px;">VALIDATED SKILLS & COMPETENCIES</p>
                                 <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
-                                    ${skills.split(',').map(s => `<span class="cert-tag" style="background: rgba(56, 189, 248, 0.12); color: #e2e8f0; border-color: rgba(56, 189, 248, 0.3);">${s.trim()}</span>`).join('')}
+                                    ${skills.split(',').map(s => `<span class="cert-tag" style="background: rgba(172, 116, 124, 0.12); color: #241e20; border-color: rgba(172, 116, 124, 0.35);">${s.trim()}</span>`).join('')}
                                 </div>
                             </div>
 
@@ -478,7 +527,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let renderingInProgress = false;
 
         function getFitScale(page) {
-            const containerWidth = pdfRenderArea.clientWidth || 
+            const containerWidth = pdfRenderArea.clientWidth ||
                 (window.innerWidth > 900 ? 860 : Math.max(window.innerWidth - 48, 280));
             const unscaledViewport = page.getViewport({ scale: 1.0 });
             const fit = (containerWidth - 20) / unscaledViewport.width;
