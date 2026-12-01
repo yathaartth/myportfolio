@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rootEl = document.documentElement;
     const navLogoImg = document.querySelector('.navbar .logo img');
     const heroLogoImg = document.querySelector('.portrait-frame .logo-glass-card img');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function applyTheme(theme) {
         if (theme === 'dark') {
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (themeToggleBtn) {
                 themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
                 themeToggleBtn.setAttribute('title', 'Switch to Light Mode');
+                themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
             }
             if (navLogoImg) navLogoImg.setAttribute('src', 'images/logobgless.png');
             if (heroLogoImg) heroLogoImg.setAttribute('src', 'images/logobgless.png');
@@ -19,36 +21,33 @@ document.addEventListener('DOMContentLoaded', () => {
             if (themeToggleBtn) {
                 themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
                 themeToggleBtn.setAttribute('title', 'Switch to Royal Blue Dark Mode');
+                themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
             }
             if (navLogoImg) navLogoImg.setAttribute('src', 'images/logo-nav.png');
             if (heroLogoImg) heroLogoImg.setAttribute('src', 'images/logo.png');
         }
     }
 
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+    let savedTheme = 'light';
+    try {
+        savedTheme = localStorage.getItem('portfolio-theme') || savedTheme;
+    } catch {
+        // Browsers can block storage while still allowing the theme to change.
+    }
     applyTheme(savedTheme);
 
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
             const isDark = rootEl.getAttribute('data-theme') === 'dark';
             const nextTheme = isDark ? 'light' : 'dark';
-            localStorage.setItem('portfolio-theme', nextTheme);
             applyTheme(nextTheme);
+            try {
+                localStorage.setItem('portfolio-theme', nextTheme);
+            } catch {
+                // Keep the current page's theme when storage is unavailable.
+            }
         });
     }
-
-    // 1. Navbar Active Link Highlight based on Current Page
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    const navLinks = document.querySelectorAll('.nav-links a');
-
-    navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-            link.classList.add('active');
-        } else {
-            link.classList.remove('active');
-        }
-    });
 
     // 2. High-Performance RAF-Throttled Scroll Handlers
     const navbar = document.querySelector('.navbar');
@@ -85,48 +84,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const navToggle = document.querySelector('.nav-toggle');
     const navLinksContainer = document.querySelector('.nav-links');
 
-    if (navToggle && navLinksContainer) {
-        navToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            navLinksContainer.classList.toggle('active');
-            navToggle.classList.toggle('active');
-        });
+    if (navbar && navToggle && navLinksContainer) {
+        const mobileNavigation = window.matchMedia('(max-width: 1040px)');
+        const setMenuOpen = (open) => {
+            navLinksContainer.classList.toggle('active', open);
+            navToggle.classList.toggle('active', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+        };
+        const closeMenu = () => {
+            if (!navLinksContainer.classList.contains('active')) return;
+            if (navLinksContainer.contains(document.activeElement)) navToggle.focus();
+            setMenuOpen(false);
+        };
 
-        // Close menu on clicking link
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navLinksContainer.classList.remove('active');
-                navToggle.classList.remove('active');
-            });
+        navbar.classList.add('nav-ready');
+        navToggle.addEventListener('click', () => {
+            setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
         });
-
-        // Close menu on clicking outside
-        document.addEventListener('click', (e) => {
-            if (!navLinksContainer.contains(e.target) && !navToggle.contains(e.target)) {
-                navLinksContainer.classList.remove('active');
-                navToggle.classList.remove('active');
+        navLinksContainer.addEventListener('click', (event) => {
+            if (event.target.closest('a') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                closeMenu();
             }
+        });
+        document.addEventListener('click', (event) => {
+            if (!navLinksContainer.contains(event.target) && !navToggle.contains(event.target)) closeMenu();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navLinksContainer.classList.contains('active')) {
+                navToggle.focus();
+                setMenuOpen(false);
+            }
+        });
+        mobileNavigation.addEventListener('change', (event) => {
+            if (event.matches && navLinksContainer.contains(document.activeElement)) navToggle.focus();
+            setMenuOpen(false);
         });
     }
 
     // 4. Apple-style Scroll Reveal Animation (IntersectionObserver)
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px 0px -40px 0px',
-        threshold: 0.08
-    };
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0 });
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    const revealElements = document.querySelectorAll('.reveal');
-    revealElements.forEach(el => revealObserver.observe(el));
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        rootEl.classList.add('reveal-ready');
+    }
 
     // 5. Spotlight Pointer Glow Effect & 3D Tilt on Glass Cards (Desktop only)
     const spotlightCards = document.querySelectorAll('.quick-card, .skill-card, .project-card, .social-card, .about-section, .learning-box, .contact-form-card, .timeline-content, .cert-card, .badge-card, .cert-stat-card, .resume-project-card, .resume-skill-category, .featured-blog-card, .blog-card');
@@ -134,6 +142,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.innerWidth > 900) {
         spotlightCards.forEach(card => {
             card.addEventListener('mousemove', (e) => {
+                if (reducedMotion.matches) {
+                    card.style.transform = '';
+                    return;
+                }
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
@@ -157,8 +169,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 6. Racing-Alphabets Role Rotator in Hero Section
     const roleRotator = document.getElementById('hero-role-rotator');
-    if (roleRotator) {
-        const slides = roleRotator.querySelectorAll('.role-item, .role-slide');
+    if (roleRotator && !reducedMotion.matches) {
+        const slides = roleRotator.querySelectorAll('.role-item');
         slides.forEach(slide => {
             const chars = Array.from(slide.textContent.trim());
             slide.innerHTML = chars
@@ -173,15 +185,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (slides.length > 1) {
             let currentIndex = 0;
             setInterval(() => {
+                if (reducedMotion.matches) return;
                 const currentSlide = slides[currentIndex];
                 currentIndex = (currentIndex + 1) % slides.length;
                 const nextSlide = slides[currentIndex];
 
                 currentSlide.classList.remove('active');
                 currentSlide.classList.add('leaving');
+                currentSlide.setAttribute('aria-hidden', 'true');
 
                 nextSlide.classList.remove('leaving');
                 nextSlide.classList.add('active');
+                nextSlide.removeAttribute('aria-hidden');
 
                 setTimeout(() => {
                     currentSlide.classList.remove('leaving');
@@ -193,16 +208,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // 7. Formspree Seamless AJAX Submission with Success Animation
     const contactForm = document.getElementById('contact-form');
     const submitBtn = document.getElementById('submit-btn');
-    const successBanner = document.getElementById('form-success');
+    const formStatus = document.getElementById('form-status');
 
-    if (contactForm && submitBtn) {
+    if (contactForm && submitBtn && formStatus) {
+        const originalBtnHTML = submitBtn.innerHTML;
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (submitBtn.disabled) return;
 
-            const originalBtnHTML = submitBtn.innerHTML;
-
+            formStatus.textContent = '';
+            delete formStatus.dataset.state;
             submitBtn.disabled = true;
-            submitBtn.classList.add('btn-sending');
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending Message...';
 
             try {
@@ -215,32 +231,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
 
-                if (response.ok) {
-                    if (successBanner) {
-                        successBanner.style.display = 'flex';
-                    }
-                    submitBtn.classList.remove('btn-sending');
-                    submitBtn.classList.add('btn-success');
-                    submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Message Sent Successfully!';
+                if (!response.ok) throw new Error('Form submission failed');
 
-                    contactForm.reset();
-
-                    setTimeout(() => {
-                        submitBtn.disabled = false;
-                        submitBtn.classList.remove('btn-success');
-                        submitBtn.innerHTML = originalBtnHTML;
-                    }, 6000);
-                } else {
-                    throw new Error('Form submission failed');
-                }
-            } catch (error) {
+                contactForm.reset();
+                formStatus.dataset.state = 'success';
+                formStatus.textContent = 'Thank you! Your message has been sent.';
+            } catch {
+                formStatus.dataset.state = 'error';
+                formStatus.textContent = 'Your message could not be sent. Please try again.';
+            } finally {
                 submitBtn.disabled = false;
-                submitBtn.classList.remove('btn-sending');
-                submitBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error! Try Again';
-
-                setTimeout(() => {
-                    submitBtn.innerHTML = originalBtnHTML;
-                }, 4000);
+                submitBtn.innerHTML = originalBtnHTML;
             }
         });
     }
@@ -257,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
     backToTopBtn.addEventListener('click', () => {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: reducedMotion.matches ? 'instant' : 'smooth'
         });
     });
 
@@ -270,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (targetEl) {
                     e.preventDefault();
                     targetEl.scrollIntoView({
-                        behavior: 'smooth',
+                        behavior: reducedMotion.matches ? 'instant' : 'smooth',
                         block: 'start'
                     });
                 }
@@ -280,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 9. Modern Ultra-Fast Top Laser Page Transition
     let progressBar = document.getElementById('page-progress-bar');
+    let isNavigating = false;
     if (!progressBar) {
         progressBar = document.createElement('div');
         progressBar.id = 'page-progress-bar';
@@ -295,13 +297,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Reset when navigating back/forward (bfcache)
     window.addEventListener('pageshow', () => {
+        isNavigating = false;
         document.body.classList.remove('page-leaving');
         document.body.classList.add('page-enter');
         if (progressBar) progressBar.classList.remove('loading');
     });
 
     // Snappy, classy page navigation (110ms)
-    let isNavigating = false;
     const allLinks = document.querySelectorAll('a[href]');
     allLinks.forEach(link => {
         const href = link.getAttribute('href');
@@ -320,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         link.addEventListener('click', (e) => {
-            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+            if (reducedMotion.matches || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
                 return;
             }
 
@@ -470,14 +472,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===================================================
-    // 12. UNIVERSAL PDF.JS RESUME VIEWER & VIEW TOGGLE
-    // ===================================================
+    // 12. Resume views and PDF.js rendering
     const resumePdfView = document.getElementById('resume-pdf-view');
     const resumeInteractiveView = document.getElementById('resume-interactive-view');
     const toggleViewPdf = document.getElementById('toggle-view-pdf');
     const toggleViewInteractive = document.getElementById('toggle-view-interactive');
     const btnDownloadResume = document.getElementById('btn-download-resume');
-    const btnPrintResume = document.getElementById('btn-print-resume');
 
     if (btnDownloadResume) {
         btnDownloadResume.addEventListener('click', () => {
@@ -485,175 +485,124 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (btnPrintResume) {
-        btnPrintResume.addEventListener('click', () => {
-            window.print();
-        });
-    }
+    if (resumePdfView && resumeInteractiveView && toggleViewPdf && toggleViewInteractive) {
+        const pdfRenderArea = document.getElementById('pdf-render-area');
+        const pdfLoading = document.getElementById('pdf-loading');
+        const pdfFallback = document.getElementById('pdf-fallback');
+        const pdfControls = resumePdfView.querySelector('.pdf-viewer-bar');
+        const pdfZoomLevel = document.getElementById('pdf-zoom-level');
+        const pdfPageNum = document.getElementById('pdf-page-num');
+        const canvas = document.createElement('canvas');
+        canvas.className = 'pdf-page-canvas';
+        canvas.hidden = true;
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', 'Resume PDF preview. Switch to Interactive for selectable text.');
+        pdfRenderArea.appendChild(canvas);
 
-    // Toggle between PDF Viewer and Interactive HTML View
-    if (toggleViewPdf && toggleViewInteractive && resumePdfView && resumeInteractiveView) {
-        toggleViewPdf.addEventListener('click', () => {
-            toggleViewPdf.classList.add('active');
-            toggleViewInteractive.classList.remove('active');
-            resumePdfView.style.display = 'flex';
-            resumeInteractiveView.style.display = 'none';
-            showToast('Switched to PDF Viewer', 'fas fa-file-pdf');
-        });
+        let pdfPage;
+        let userZoom = 1;
+        let rendering = false;
+        let needsRender = false;
 
-        toggleViewInteractive.addEventListener('click', () => {
-            toggleViewInteractive.classList.add('active');
-            toggleViewPdf.classList.remove('active');
-            resumePdfView.style.display = 'none';
-            resumeInteractiveView.style.display = 'block';
-            showToast('Switched to Interactive View', 'fas fa-align-left');
-        });
-    }
-
-    // PDF.js Canvas Engine Initialization
-    const pdfRenderArea = document.getElementById('pdf-render-area');
-    const pdfLoading = document.getElementById('pdf-loading');
-    const pdfFallback = document.getElementById('pdf-fallback');
-    const pdfZoomIn = document.getElementById('pdf-zoom-in');
-    const pdfZoomOut = document.getElementById('pdf-zoom-out');
-    const pdfFitWidth = document.getElementById('pdf-fit-width');
-    const pdfZoomLevel = document.getElementById('pdf-zoom-level');
-    const pdfPageNum = document.getElementById('pdf-page-num');
-
-    if (pdfRenderArea) {
-        let currentPdfDoc = null;
-        let baseScale = 1.0;
-        let userZoom = 1.0;
-        let renderingInProgress = false;
-
-        function getFitScale(page) {
-            const containerWidth = pdfRenderArea.clientWidth ||
-                (window.innerWidth > 900 ? 860 : Math.max(window.innerWidth - 48, 280));
-            const unscaledViewport = page.getViewport({ scale: 1.0 });
-            const fit = (containerWidth - 20) / unscaledViewport.width;
-            return Math.min(Math.max(fit, 0.4), 2.2);
+        function showPdfFallback(error) {
+            console.warn('Resume PDF preview is unavailable:', error);
+            pdfPage = null;
+            pdfLoading.hidden = true;
+            pdfControls.hidden = true;
+            canvas.hidden = true;
+            pdfFallback.hidden = false;
         }
 
-        function renderPdfPage(scaleMultiplier = 1.0) {
-            if (!currentPdfDoc || renderingInProgress) return;
-            renderingInProgress = true;
+        async function renderPdfPage() {
+            if (!pdfPage || resumePdfView.hidden) return;
+            needsRender = true;
+            if (rendering) return;
 
-            currentPdfDoc.getPage(1).then(page => {
-                if (pdfLoading) pdfLoading.classList.add('hidden');
-                if (pdfFallback) pdfFallback.style.display = 'none';
-
-                const computedScale = baseScale * scaleMultiplier;
-                const dpr = Math.min(window.devicePixelRatio || 1, 2.5); // Sharp vector text on high-DPI screens
-                const viewport = page.getViewport({ scale: computedScale });
-
-                let canvas = pdfRenderArea.querySelector('canvas');
-                if (!canvas) {
-                    canvas = document.createElement('canvas');
-                    canvas.className = 'pdf-page-canvas';
-                    pdfRenderArea.appendChild(canvas);
-                }
-
-                canvas.width = Math.floor(viewport.width * dpr);
-                canvas.height = Math.floor(viewport.height * dpr);
-                canvas.style.width = Math.floor(viewport.width) + 'px';
-                canvas.style.height = Math.floor(viewport.height) + 'px';
-
-                const ctx = canvas.getContext('2d');
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
-
-                const renderContext = {
-                    canvasContext: ctx,
-                    transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
-                    viewport: viewport
-                };
-
-                page.render(renderContext).promise.then(() => {
-                    renderingInProgress = false;
-                    if (pdfZoomLevel) pdfZoomLevel.textContent = `${Math.round(scaleMultiplier * 100)}%`;
-                    if (pdfPageNum) pdfPageNum.innerHTML = `<i class="fas fa-file-alt"></i> Page 1 of ${currentPdfDoc.numPages || 1}`;
-                }).catch(err => {
-                    console.error('Page render error:', err);
-                    renderingInProgress = false;
-                });
-            }).catch(err => {
-                console.error('Get page error:', err);
-                renderingInProgress = false;
-                showPdfFallback();
-            });
-        }
-
-        function showPdfFallback() {
-            if (pdfLoading) pdfLoading.classList.add('hidden');
-            if (pdfFallback) pdfFallback.style.display = 'block';
-        }
-
-        function loadPdf() {
-            if (typeof pdfjsLib === 'undefined') {
-                showPdfFallback();
-                return;
-            }
-
+            rendering = true;
             try {
-                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            } catch (e) {
-                console.warn('PDF.js worker setup note:', e);
+                while (needsRender && !resumePdfView.hidden) {
+                    needsRender = false;
+                    const zoom = userZoom;
+                    const pageWidth = pdfPage.getViewport({ scale: 1 }).width;
+                    const fitScale = Math.min(pdfRenderArea.clientWidth / pageWidth, 2.2);
+                    const viewport = pdfPage.getViewport({ scale: fitScale * zoom });
+                    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
+                    canvas.width = Math.max(1, Math.floor(viewport.width * pixelRatio));
+                    canvas.height = Math.max(1, Math.floor(viewport.height * pixelRatio));
+                    canvas.style.width = Math.floor(viewport.width) + 'px';
+
+                    await pdfPage.render({
+                        canvas,
+                        viewport,
+                        transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0]
+                    }).promise;
+
+                    canvas.hidden = false;
+                    pdfLoading.hidden = true;
+                    pdfControls.hidden = false;
+                    pdfZoomLevel.textContent = Math.round(zoom * 100) + '%';
+                }
+            } catch (error) {
+                showPdfFallback(error);
+            } finally {
+                rendering = false;
             }
-
-            const loadingTask = pdfjsLib.getDocument('resume.pdf');
-            loadingTask.promise.then(pdf => {
-                currentPdfDoc = pdf;
-                pdf.getPage(1).then(page => {
-                    baseScale = getFitScale(page);
-                    userZoom = 1.0;
-                    renderPdfPage(userZoom);
-                });
-            }).catch(err => {
-                console.warn('PDF.js loading failed (possible file:// origin CORS), showing fallback:', err);
-                showPdfFallback();
-            });
         }
 
-        if (pdfZoomIn) {
-            pdfZoomIn.addEventListener('click', () => {
-                if (userZoom < 2.0) {
-                    userZoom = Math.min(userZoom + 0.2, 2.0);
-                    renderPdfPage(userZoom);
-                }
-            });
+        function showResumeView(showPdf) {
+            resumePdfView.hidden = !showPdf;
+            resumeInteractiveView.hidden = showPdf;
+            toggleViewPdf.classList.toggle('active', showPdf);
+            toggleViewInteractive.classList.toggle('active', !showPdf);
+            toggleViewPdf.setAttribute('aria-pressed', String(showPdf));
+            toggleViewInteractive.setAttribute('aria-pressed', String(!showPdf));
+            if (showPdf) renderPdfPage();
         }
 
-        if (pdfZoomOut) {
-            pdfZoomOut.addEventListener('click', () => {
-                if (userZoom > 0.6) {
-                    userZoom = Math.max(userZoom - 0.2, 0.6);
-                    renderPdfPage(userZoom);
-                }
-            });
+        async function loadPdf() {
+            const packageUrl = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/';
+            try {
+                const pdfjs = await import(packageUrl + 'legacy/build/pdf.mjs');
+                pdfjs.GlobalWorkerOptions.workerSrc = packageUrl + 'legacy/build/pdf.worker.mjs';
+                const pdf = await pdfjs.getDocument({
+                    url: new URL('resume.pdf', document.baseURI).href,
+                    wasmUrl: packageUrl + 'wasm/',
+                    standardFontDataUrl: packageUrl + 'standard_fonts/',
+                    cMapUrl: packageUrl + 'cmaps/',
+                    cMapPacked: true,
+                    isEvalSupported: false
+                }).promise;
+                pdfPage = await pdf.getPage(1);
+                pdfPageNum.textContent = 'Page 1 of ' + pdf.numPages;
+                await renderPdfPage();
+            } catch (error) {
+                showPdfFallback(error);
+            }
         }
 
-        if (pdfFitWidth) {
-            pdfFitWidth.addEventListener('click', () => {
-                if (!currentPdfDoc) return;
-                currentPdfDoc.getPage(1).then(page => {
-                    baseScale = getFitScale(page);
-                    userZoom = 1.0;
-                    renderPdfPage(userZoom);
-                });
-            });
-        }
+        toggleViewPdf.addEventListener('click', () => showResumeView(true));
+        toggleViewInteractive.addEventListener('click', () => showResumeView(false));
+        toggleViewPdf.parentElement.hidden = false;
+        showResumeView(true);
+
+        document.getElementById('pdf-zoom-in').addEventListener('click', () => {
+            userZoom = Math.min(userZoom + 0.2, 2);
+            renderPdfPage();
+        });
+        document.getElementById('pdf-zoom-out').addEventListener('click', () => {
+            userZoom = Math.max(userZoom - 0.2, 0.6);
+            renderPdfPage();
+        });
+        document.getElementById('pdf-fit-width').addEventListener('click', () => {
+            userZoom = 1;
+            pdfRenderArea.parentElement.scrollLeft = 0;
+            renderPdfPage();
+        });
 
         let resizeDebounce;
         window.addEventListener('resize', () => {
             clearTimeout(resizeDebounce);
-            resizeDebounce = setTimeout(() => {
-                if (currentPdfDoc) {
-                    currentPdfDoc.getPage(1).then(page => {
-                        baseScale = getFitScale(page);
-                        renderPdfPage(userZoom);
-                    });
-                }
-            }, 180);
+            resizeDebounce = setTimeout(renderPdfPage, 180);
         });
 
         loadPdf();

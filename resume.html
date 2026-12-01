@@ -9,8 +9,6 @@
     <link rel="apple-touch-icon" href="images/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <!-- Mozilla PDF.js for Universal Mobile & Desktop In-Browser PDF Rendering -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -34,22 +32,20 @@
             <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Switch theme">
                 <i class="fas fa-moon"></i>
             </button>
-            <button class="nav-toggle" aria-label="Toggle navigation menu">
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="primary-navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
 
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-navigation">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="education.html">Education</a></li>
             <li><a href="skills.html">Skills</a></li>
             <li><a href="projects.html">Projects</a></li>
-            <li><a href="certifications.html">Certifications</a></li>
-            <li><a href="resume.html">Resume</a></li>
-            <li><a href="blog.html">Blog</a></li>
+            <li><a href="resume.html" aria-current="page">Resume</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
@@ -70,11 +66,13 @@
             </div>
 
             <div class="resume-toolbar-right">
-                <div class="resume-view-toggle">
-                    <button class="view-toggle-btn active" id="toggle-view-pdf">
+                <div class="resume-view-toggle" hidden>
+                    <button class="view-toggle-btn" id="toggle-view-pdf" type="button"
+                        aria-pressed="false" aria-controls="resume-pdf-view">
                         <i class="fas fa-file-pdf"></i> PDF Viewer
                     </button>
-                    <button class="view-toggle-btn" id="toggle-view-interactive">
+                    <button class="view-toggle-btn active" id="toggle-view-interactive" type="button"
+                        aria-pressed="true" aria-controls="resume-interactive-view">
                         <i class="fas fa-align-left"></i> Interactive
                     </button>
                 </div>
@@ -82,8 +80,8 @@
         </section>
 
         <!-- 1. PDF.js Responsive Embedded Viewer (Mobile & Desktop Compatible) -->
-        <section class="resume-pdf-container reveal delay-1" id="resume-pdf-view">
-            <div class="pdf-viewer-bar">
+        <section class="resume-pdf-container" id="resume-pdf-view" hidden>
+            <div class="pdf-viewer-bar" hidden>
                 <div class="pdf-controls-group">
                     <button class="pdf-control-btn" id="pdf-zoom-out" title="Zoom Out" aria-label="Zoom Out">
                         <i class="fas fa-minus"></i>
@@ -104,19 +102,16 @@
                 </div>
             </div>
 
-            <div class="pdf-canvas-wrapper" id="pdf-canvas-wrapper">
-                <div class="pdf-loading-overlay" id="pdf-loading">
+            <div class="pdf-canvas-wrapper">
+                <div class="pdf-loading-overlay" id="pdf-loading" role="status">
                     <div class="pdf-loading-spinner"></div>
                     <span>Loading Official Resume...</span>
                 </div>
 
-                <div id="pdf-render-area"
-                    style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-                    <!-- High-DPI Canvas is dynamically appended or rendered here -->
-                </div>
+                <div class="pdf-render-area" id="pdf-render-area"></div>
 
                 <!-- Fallback Container if local browser security blocks PDF.js fetch or offline -->
-                <div class="pdf-fallback-card" id="pdf-fallback" style="display: none;">
+                <div class="pdf-fallback-card" id="pdf-fallback" hidden>
                     <i class="fas fa-file-pdf"></i>
                     <h3>Resume PDF Ready</h3>
                     <p>Tap below to view or download the complete official resume PDF.</p>
@@ -134,7 +129,7 @@
         </section>
 
         <!-- 2. Responsive Interactive HTML Document View -->
-        <section class="resume-paper reveal delay-1" id="resume-interactive-view" style="display: none;">
+        <section class="resume-paper" id="resume-interactive-view">
             <header class="resume-candidate-header">
                 <div class="resume-name-title">
                     <div>
@@ -250,8 +245,7 @@
         <p id="cprt"><b>Copyright © 2026 Yatharth Mishra. All rights reserved.</b></p>
         <p>All content on this website, including text, graphics, and design, is the intellectual property of Yatharth
             Mishra unless otherwise stated.</p>
-        <p id="fts">Privacy Policy | Terms of Use | Legal | Site Map</p>
-        <p id="ind">भारत</p>
+        <p id="ind" lang="hi">भारत</p>
     </footer>
 
 </body>

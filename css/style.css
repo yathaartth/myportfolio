@@ -260,7 +260,8 @@ html::after {
     background: transparent;
     display: block;
     image-rendering: -webkit-optimize-contrast;
-    mix-blend-mode: multiply; filter: contrast(1.08);
+    mix-blend-mode: multiply;
+    filter: contrast(1.08);
     transition: filter 0.3s ease, transform 0.3s ease;
 }
 
@@ -270,7 +271,8 @@ html::after {
 }
 
 .brand:hover .logo img {
-    mix-blend-mode: multiply; filter: contrast(1.12) drop-shadow(0 2px 8px rgba(138, 75, 85, 0.3));
+    mix-blend-mode: multiply;
+    filter: contrast(1.12) drop-shadow(0 2px 8px rgba(138, 75, 85, 0.3));
     transform: translateY(-1px);
 }
 
@@ -309,7 +311,7 @@ html::after {
     background: rgba(138, 75, 85, 0.14);
 }
 
-.nav-links a.active {
+.nav-links a[aria-current="page"] {
     color: var(--text-primary);
     font-weight: 600;
     background: rgba(138, 75, 85, 0.15);
@@ -413,15 +415,13 @@ h2 {
    SCROLL REVEAL ANIMATIONS (FAST, BUTTERY, GPU-ACCELERATED)
 =================================================== */
 
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
+.reveal-ready .reveal {
     transition: opacity 0.45s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+.reveal-ready .reveal:not(.active):not(:focus-within) {
+    opacity: 0;
+    transform: translateY(20px);
 }
 
 .delay-1 {
@@ -594,6 +594,10 @@ h2 {
     pointer-events: none;
 }
 
+.role-item:not(.active):not(.leaving) {
+    visibility: hidden;
+}
+
 .role-space {
     display: inline-block;
     width: 0.32em;
@@ -733,9 +737,11 @@ h2 {
     0% {
         transform: translateY(0px) translateX(-6px) rotate(-1.5deg);
     }
+
     50% {
         transform: translateY(-12px) translateX(6px) rotate(1.2deg);
     }
+
     100% {
         transform: translateY(4px) translateX(-4px) rotate(-0.8deg);
     }
@@ -1876,6 +1882,15 @@ h2 {
     gap: 20px;
 }
 
+.contact-field {
+    display: grid;
+    gap: 8px;
+}
+
+.contact-field label {
+    font-weight: 600;
+}
+
 .contact-form-card input,
 .contact-form-card textarea {
     width: 100%;
@@ -1919,42 +1934,26 @@ h2 {
     box-shadow: 0 12px 30px rgba(138, 75, 85, 0.55);
 }
 
-.form-success-banner {
-    display: none;
-    align-items: center;
-    gap: 14px;
+.form-status[data-state] {
+    margin-top: 16px;
     background: rgba(16, 185, 129, 0.12);
     border: 1.5px solid rgba(5, 150, 105, 0.45);
     color: #065f46;
-    padding: 18px 24px;
+    padding: 14px 18px;
     border-radius: 16px;
-    margin-bottom: 24px;
     font-size: 1rem;
     font-weight: 600;
-    animation: slideDownFade 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.form-success-banner i {
-    font-size: 1.5rem;
-    color: #059669;
+.form-status[data-state="error"] {
+    background: #fce9e8;
+    border-color: #bd6a6c;
+    color: #812a30;
 }
 
-@keyframes slideDownFade {
-    0% {
-        opacity: 0;
-        transform: translateY(-15px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-button.btn-success {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-    color: #ffffff !important;
-    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5) !important;
+.contact-form-card button:disabled {
+    cursor: wait;
+    opacity: 0.85;
 }
 
 /* ===================================================
@@ -2028,11 +2027,6 @@ button.btn-success {
     font-size: 0.98rem;
 }
 
-#fts {
-    margin-top: 8px;
-    font-size: 0.88rem;
-}
-
 #ind {
     margin-top: 10px;
     margin-bottom: 0 !important;
@@ -2045,9 +2039,11 @@ button.btn-success {
     .navbar {
         padding: 0 4%;
     }
+
     .nav-links {
         gap: 10px;
     }
+
     .nav-links a {
         padding: 6px 11px;
         font-size: 0.84rem;
@@ -2059,14 +2055,26 @@ button.btn-success {
         padding: 0 5%;
     }
 
-    .nav-toggle {
+    .navbar:not(.nav-ready) {
+        position: static;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-block: 12px;
+    }
+
+    .navbar:not(.nav-ready) .nav-links {
+        flex-wrap: wrap;
+    }
+
+    .nav-ready .nav-toggle {
         display: flex;
     }
 
-    .nav-links {
+    .nav-ready .nav-links {
         position: fixed;
         top: var(--nav-height);
-        right: -100%;
+        right: 0;
         width: min(85vw, 290px);
         height: calc(100vh - var(--nav-height));
         height: calc(100dvh - var(--nav-height));
@@ -2078,15 +2086,14 @@ button.btn-success {
         padding: 35px 25px;
         gap: 18px;
         border-left: 1px solid var(--border-card);
-        transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         z-index: 1005;
         box-shadow: -10px 0 40px rgba(36, 30, 32, 0.10);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     }
 
-    .nav-links.active {
-        right: 0;
+    .nav-ready .nav-links:not(.active) {
+        display: none;
     }
 
     .nav-links a {
@@ -2840,6 +2847,13 @@ body.page-enter {
     width: 100%;
 }
 
+.pdf-render-area {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: safe center;
+}
+
 @media (max-width: 768px) {
     .pdf-canvas-wrapper {
         padding: 16px 8px;
@@ -2848,10 +2862,8 @@ body.page-enter {
 }
 
 .pdf-page-canvas {
-    max-width: 100%;
-    height: auto !important;
+    height: auto;
     display: block;
-    margin: 0 auto;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
     border-radius: 8px;
     background: #ffffff;
@@ -2871,10 +2883,12 @@ body.page-enter {
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-.pdf-loading-overlay.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
+.resume-pdf-container[hidden],
+.resume-view-toggle[hidden],
+.pdf-viewer-bar[hidden],
+.pdf-page-canvas[hidden],
+.pdf-loading-overlay[hidden] {
+    display: none;
 }
 
 .pdf-loading-spinner {
@@ -2887,7 +2901,9 @@ body.page-enter {
 }
 
 @keyframes pdfSpin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .pdf-fallback-card {
@@ -4264,6 +4280,8 @@ body.page-enter {
     .navbar,
     .resume-toolbar,
     .resume-quick-nav,
+    .resume-pdf-container,
+    .resume-page-wrapper>.skills-heading,
     .footer,
     .back-to-top,
     #page-progress-bar,
@@ -4276,10 +4294,12 @@ body.page-enter {
 
     body {
         background: #ffffff !important;
-        color: #f5efea !important;
+        color: #241e20 !important;
         font-size: 10.5pt !important;
         line-height: 1.45 !important;
         padding: 0 !important;
+        opacity: 1 !important;
+        animation: none !important;
     }
 
     .resume-page-wrapper {
@@ -4289,26 +4309,34 @@ body.page-enter {
     }
 
     .resume-paper {
+        display: block !important;
         background: #ffffff !important;
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
-        color: #f5efea !important;
+        color: #241e20 !important;
     }
 
     .resume-candidate-header {
-        border-bottom: 1.5pt solid #ffffff !important;
+        border-bottom: 1.5pt solid #33292c !important;
         padding-bottom: 12pt !important;
         margin-bottom: 14pt !important;
     }
 
     .resume-name {
-        color: #ffffff !important;
+        color: #241e20 !important;
         font-size: 20pt !important;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+    }
+
+    .resume-name::after {
+        display: none;
     }
 
     .resume-title-subtitle {
-        color: #e4d8d2 !important;
+        color: #33292c !important;
         font-size: 11pt !important;
     }
 
@@ -4317,13 +4345,13 @@ body.page-enter {
     }
 
     .resume-contact-bar {
-        color: #e4d8d2 !important;
+        color: #33292c !important;
         font-size: 9pt !important;
         gap: 12pt !important;
     }
 
     .resume-contact-item {
-        color: #e4d8d2 !important;
+        color: #33292c !important;
     }
 
     .resume-section {
@@ -4332,7 +4360,7 @@ body.page-enter {
     }
 
     .resume-section-heading {
-        color: #ffffff !important;
+        color: #241e20 !important;
         border-bottom: 1pt solid #33292c !important;
         font-size: 11pt !important;
         margin-bottom: 8pt !important;
@@ -4344,18 +4372,18 @@ body.page-enter {
     }
 
     .resume-summary-text {
-        color: #efe7e0 !important;
+        color: #33292c !important;
         font-size: 9.5pt !important;
         line-height: 1.4 !important;
     }
 
     .resume-entry-title {
-        color: #ffffff !important;
+        color: #241e20 !important;
         font-size: 10.5pt !important;
     }
 
     .resume-entry-org {
-        color: #efe7e0 !important;
+        color: #33292c !important;
         font-size: 9.5pt !important;
     }
 
@@ -4366,7 +4394,7 @@ body.page-enter {
     }
 
     .resume-bullet-list li {
-        color: #e4d8d2 !important;
+        color: #33292c !important;
         font-size: 9.5pt !important;
         line-height: 1.35 !important;
         padding-left: 14pt !important;
@@ -4374,7 +4402,7 @@ body.page-enter {
     }
 
     .resume-bullet-list li::before {
-        color: #ffffff !important;
+        color: #241e20 !important;
     }
 
     .resume-projects-grid {
@@ -4389,12 +4417,12 @@ body.page-enter {
     }
 
     .resume-project-card h4 {
-        color: #ffffff !important;
+        color: #241e20 !important;
         font-size: 10pt !important;
     }
 
     .resume-project-card p {
-        color: #e4d8d2 !important;
+        color: #33292c !important;
         font-size: 9pt !important;
     }
 
@@ -4410,19 +4438,20 @@ body.page-enter {
     }
 
     .resume-skill-category h4 {
-        color: #ffffff !important;
+        color: #241e20 !important;
         font-size: 9.5pt !important;
         margin-bottom: 3pt !important;
     }
 
     .resume-skill-pill {
-        background: #140f11 !important;
-        color: #ffffff !important;
+        background: transparent !important;
+        color: #241e20 !important;
         border: 0.5pt solid #33292c !important;
         font-size: 8.5pt !important;
         padding: 2pt 6pt !important;
     }
 }
+
 /* ===================================================
    REFINED EDITORIAL COMPONENTS (YM LOGO PALETTE)
 =================================================== */
@@ -4439,9 +4468,12 @@ body.page-enter {
 }
 
 @keyframes heroLogoFloat {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0px) rotate(-1.2deg);
     }
+
     50% {
         transform: translateY(-16px) rotate(1.4deg);
     }
@@ -4600,7 +4632,7 @@ body.page-enter {
     background: rgba(138, 75, 85, 0.12);
 }
 
-.nav-links a.active {
+.nav-links a[aria-current="page"] {
     color: #ffffff;
     background: #8a4b55;
     border-color: #8a4b55;
@@ -4701,10 +4733,12 @@ body.page-enter {
         transform: scale(0.95);
         box-shadow: 0 0 0 0 rgba(138, 75, 85, 0.55);
     }
+
     70% {
         transform: scale(1.1);
         box-shadow: 0 0 0 8px rgba(138, 75, 85, 0);
     }
+
     100% {
         transform: scale(0.95);
         box-shadow: 0 0 0 0 rgba(138, 75, 85, 0);
@@ -4768,9 +4802,11 @@ body {
     0% {
         background-position: 0% 40%;
     }
+
     50% {
         background-position: 100% 60%;
     }
+
     100% {
         background-position: 0% 40%;
     }
@@ -4782,15 +4818,13 @@ h1 span,
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 700;
-    background: linear-gradient(
-        120deg,
-        #6b353e 0%,
-        #b8988a 22%,
-        #8a4b55 45%,
-        #cbb0a2 68%,
-        #7c424c 88%,
-        #6b353e 100%
-    );
+    background: linear-gradient(120deg,
+            #6b353e 0%,
+            #b8988a 22%,
+            #8a4b55 45%,
+            #cbb0a2 68%,
+            #7c424c 88%,
+            #6b353e 100%);
     background-size: 260% 260%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -4900,6 +4934,10 @@ h1::after,
     flex-shrink: 0;
 }
 
+.navbar:not(.nav-ready) .nav-actions {
+    display: none;
+}
+
 .theme-toggle-btn {
     width: 40px;
     height: 40px;
@@ -4990,7 +5028,7 @@ html[data-theme="dark"] .nav-links a:hover {
     background: rgba(59, 130, 246, 0.18);
 }
 
-html[data-theme="dark"] .nav-links a.active {
+html[data-theme="dark"] .nav-links a[aria-current="page"] {
     color: #060e24;
     background: linear-gradient(135deg, #f3d27a 0%, #d4af37 100%);
     border-color: #f3d27a;
@@ -5001,7 +5039,7 @@ html[data-theme="dark"] .nav-toggle span {
     background-color: #f8fafc;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
     html[data-theme="dark"] .nav-links {
         background: rgba(7, 16, 40, 0.98);
         border-left-color: rgba(96, 165, 250, 0.24);
@@ -5055,14 +5093,12 @@ html[data-theme="dark"] .resume-entry-org {
 html[data-theme="dark"] h1 span,
 html[data-theme="dark"] .skills-heading span,
 html[data-theme="dark"] .apple-shimmer-text {
-    background: linear-gradient(
-        120deg,
-        #f8fafc 0%,
-        #f3d27a 25%,
-        #93c5fd 50%,
-        #d4af37 75%,
-        #f8fafc 100%
-    );
+    background: linear-gradient(120deg,
+            #f8fafc 0%,
+            #f3d27a 25%,
+            #93c5fd 50%,
+            #d4af37 75%,
+            #f8fafc 100%);
     background-size: 260% 260%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -5361,14 +5397,16 @@ html[data-theme="dark"] .contact-form-card textarea:focus {
     box-shadow: 0 0 18px rgba(243, 210, 122, 0.2);
 }
 
-html[data-theme="dark"] .form-success-banner {
+html[data-theme="dark"] .form-status[data-state="success"] {
     background: rgba(16, 185, 129, 0.16);
     border-color: rgba(52, 211, 153, 0.45);
     color: #6ee7b7;
 }
 
-html[data-theme="dark"] .form-success-banner i {
-    color: #34d399;
+html[data-theme="dark"] .form-status[data-state="error"] {
+    background: #4a2533;
+    border-color: #ce7886;
+    color: #ffd7db;
 }
 
 /* Resume viewer & interactive paper dark mode */
@@ -5478,7 +5516,7 @@ html[data-theme="dark"] .pdf-loading-overlay {
     color: #f8fafc;
 }
 
-html[data-theme="dark"] .site-modal-body pre {
+cahtml[data-theme="dark"] .site-modal-body pre {
     background: #071028;
     border-color: rgba(96, 165, 250, 0.28);
     color: #e2e8f0;
@@ -5503,4 +5541,241 @@ html[data-theme="dark"] .filter-tab-btn.active {
     background: linear-gradient(135deg, #f3d27a 0%, #d4af37 100%);
     color: #060e24;
     border-color: #f3d27a;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+
+    .reveal-ready .reveal:not(.active):not(:focus-within) {
+        opacity: 1;
+        transform: none;
+    }
+
+    .role-item.leaving,
+    #page-progress-bar {
+        visibility: hidden;
+    }
+}
+
+
+/* ===================================================
+   REDESIGNED EDUCATION CARDS (LIGHT & ROYAL DARK MODE)
+=================================================== */
+.edu-card {
+    padding: 30px 32px;
+    border-radius: 24px;
+    border-left: 4px solid #8a4b55;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.edu-card .timeline-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(138, 75, 85, 0.16);
+}
+
+.edu-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.edu-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(138, 75, 85, 0.12);
+    border: 1px solid rgba(138, 75, 85, 0.28);
+    color: #8a4b55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.edu-title-group h3 {
+    margin: 0 0 3px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #140f11;
+}
+
+.edu-subtitle {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: #544549;
+}
+
+.edu-score-pill {
+    background: rgba(138, 75, 85, 0.12);
+    border: 1px solid rgba(138, 75, 85, 0.35);
+    color: #6b353e;
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.edu-status-badge {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(5, 150, 105, 0.35);
+    color: #065f46;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.edu-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #059669;
+    display: inline-block;
+}
+
+.edu-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.edu-meta-tile {
+    background: #faf6f2;
+    border: 1px solid rgba(138, 75, 85, 0.16);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.edu-meta-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #8a4b55;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.edu-meta-value {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #140f11;
+}
+
+.edu-badges-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.edu-badge {
+    background: #f5efe9;
+    border: 1px solid rgba(138, 75, 85, 0.22);
+    color: #33292c;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 10px;
+}
+
+.edu-badge i {
+    color: #8a4b55;
+}
+
+.edu-badge-highlight {
+    background: rgba(138, 75, 85, 0.13);
+    border-color: rgba(138, 75, 85, 0.42);
+    color: #6b353e;
+    font-weight: 700;
+}
+
+/* Royal Blue & Gold Dark Mode for Education Cards */
+html[data-theme="dark"] .edu-card {
+    border-left: 4px solid #f3d27a;
+}
+
+html[data-theme="dark"] .edu-card .timeline-card-header {
+    border-bottom-color: rgba(96, 165, 250, 0.22);
+}
+
+html[data-theme="dark"] .edu-icon-box {
+    background: rgba(243, 210, 122, 0.12);
+    border-color: rgba(243, 210, 122, 0.35);
+    color: #f3d27a;
+}
+
+html[data-theme="dark"] .edu-title-group h3 {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .edu-subtitle {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .edu-score-pill {
+    background: rgba(243, 210, 122, 0.14);
+    border-color: rgba(243, 210, 122, 0.42);
+    color: #f3d27a;
+}
+
+html[data-theme="dark"] .edu-status-badge {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.42);
+    color: #6ee7b7;
+}
+
+html[data-theme="dark"] .edu-live-dot {
+    background: #34d399;
+}
+
+html[data-theme="dark"] .edu-meta-tile {
+    background: rgba(8, 18, 44, 0.88);
+    border-color: rgba(96, 165, 250, 0.22);
+}
+
+html[data-theme="dark"] .edu-meta-label {
+    color: #f3d27a;
+}
+
+html[data-theme="dark"] .edu-meta-value {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .edu-badge {
+    background: rgba(15, 34, 78, 0.85);
+    border-color: rgba(96, 165, 250, 0.28);
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .edu-badge i {
+    color: #f3d27a;
+}
+
+html[data-theme="dark"] .edu-badge-highlight {
+    background: rgba(243, 210, 122, 0.15);
+    border-color: rgba(243, 210, 122, 0.45);
+    color: #f3d27a;
 }

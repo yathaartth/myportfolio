@@ -32,22 +32,20 @@
             <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Switch theme">
                 <i class="fas fa-moon"></i>
             </button>
-            <button class="nav-toggle" aria-label="Toggle navigation menu">
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="primary-navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
 
-    <ul class="nav-links">
+    <ul class="nav-links" id="primary-navigation">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="education.html">Education</a></li>
+      <li><a href="education.html" aria-current="page">Education</a></li>
       <li><a href="skills.html">Skills</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="certifications.html">Certifications</a></li>
       <li><a href="resume.html">Resume</a></li>
-      <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
@@ -62,12 +60,35 @@
         <div class="timeline-item reveal delay-1">
           <div class="timeline-year">2025</div>
           <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h3><i class="fas fa-graduation-cap"></i> Bachelor of Technology (B.Tech)</h3>
-            <p><strong>Institution:</strong> Manipal Institute of Technology Bengaluru</p>
-            <p><strong>Branch:</strong> Computer Science Engineering</p>
-            <p><strong>Duration:</strong> 2025 – Present</p>
-            <p><strong>Status:</strong> Currently Pursuing</p>
+          <div class="timeline-content edu-card">
+            <div class="timeline-card-header">
+              <div class="edu-title-group">
+                <div class="edu-icon-box">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                  <h3>Bachelor of Technology (B.Tech)</h3>
+                  <span class="edu-subtitle">Manipal Institute of Technology, Bengaluru</span>
+                </div>
+              </div>
+              <span class="edu-status-badge"><span class="edu-live-dot"></span> Pursuing &bull; 2025–2029</span>
+            </div>
+
+            <div class="edu-meta-grid">
+              <div class="edu-meta-tile">
+                <span class="edu-meta-label"><i class="fas fa-laptop-code"></i> Specialization</span>
+                <span class="edu-meta-value">Computer Science &amp; Engineering</span>
+              </div>
+              <div class="edu-meta-tile">
+                <span class="edu-meta-label"><i class="fas fa-chart-line"></i> Current Standing</span>
+                <span class="edu-meta-value">8.55 CGPA</span>
+              </div>
+            </div>
+
+            <div class="edu-badges-list">
+              <span class="edu-badge"><i class="fas fa-star-and-crescent"></i> Astronomy Club Member</span>
+              <span class="edu-badge"><i class="fas fa-code"></i> Systems &amp; Web Dev</span>
+            </div>
           </div>
         </div>
 
@@ -75,13 +96,35 @@
         <div class="timeline-item reveal delay-2">
           <div class="timeline-year">2024</div>
           <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h3><i class="fas fa-school"></i> CBSE Class XII</h3>
-            <p><strong>School:</strong> Prabhat Senior Secondary Public School, Kanpur</p>
-            <p><strong>Board:</strong> Central Board of Secondary Education (CBSE)</p>
-            <p><strong>Score:</strong> 91.2%</p>
-            <p><strong>Focus:</strong> Physics, Chemistry, Mathematics &amp; Computer Science</p>
-            <p><strong>Achievement:</strong> School Topper (Rank 1)</p>
+          <div class="timeline-content edu-card">
+            <div class="timeline-card-header">
+              <div class="edu-title-group">
+                <div class="edu-icon-box">
+                  <i class="fas fa-school"></i>
+                </div>
+                <div>
+                  <h3>CBSE Class XII (Senior Secondary)</h3>
+                  <span class="edu-subtitle">Prabhat Senior Secondary Public School, Kanpur</span>
+                </div>
+              </div>
+              <span class="edu-score-pill">91.2%</span>
+            </div>
+
+            <div class="edu-meta-grid">
+              <div class="edu-meta-tile">
+                <span class="edu-meta-label"><i class="fas fa-landmark"></i> Board</span>
+                <span class="edu-meta-value">Central Board of Secondary Education</span>
+              </div>
+              <div class="edu-meta-tile">
+                <span class="edu-meta-label"><i class="fas fa-atom"></i> Stream</span>
+                <span class="edu-meta-value">Physics, Chemistry, Math &amp; CS</span>
+              </div>
+            </div>
+
+            <div class="edu-badges-list">
+              <span class="edu-badge edu-badge-highlight"><i class="fas fa-trophy"></i> School Topper (Rank 1)</span>
+              <span class="edu-badge"><i class="fas fa-terminal"></i> Computer Science</span>
+            </div>
           </div>
         </div>
 
@@ -89,13 +132,36 @@
         <div class="timeline-item reveal delay-3">
           <div class="timeline-year">2022</div>
           <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <h3><i class="fas fa-award"></i> CBSE Class X</h3>
-            <p><strong>School:</strong> Dr. Virendra Swarup Education Centre, Avadhpuri, Kanpur</p>
-            <p><strong>Board:</strong> Central Board of Secondary Education (CBSE)</p>
-            <p><strong>Score:</strong> 95.4%</p>
-            <p><strong>Achievements:</strong> Excellence in Mathematics &amp; High Honors in Social Sciences (History,
-              Geography &amp; Civics)</p>
+          <div class="timeline-content edu-card">
+            <div class="timeline-card-header">
+              <div class="edu-title-group">
+                <div class="edu-icon-box">
+                  <i class="fas fa-award"></i>
+                </div>
+                <div>
+                  <h3>ICSE Class X (Secondary)</h3>
+                  <span class="edu-subtitle">Dr. Virendra Swarup Education Centre, Avadhpuri, Kanpur</span>
+                </div>
+              </div>
+              <span class="edu-score-pill">95.4%</span>
+            </div>
+
+            <div class="edu-meta-grid">
+              <div class="edu-meta-tile">
+                <span class="edu-meta-label"><i class="fas fa-landmark"></i> Board</span>
+                <span class="edu-meta-value">Indian Certificate of Secondary Education (ICSE)</span>
+              </div>
+              <div class="edu-meta-tile">
+                <span class="edu-meta-label"><i class="fas fa-medal"></i> Distinction</span>
+                <span class="edu-meta-value">CS, History, Geography &amp; Mathematics</span>
+              </div>
+            </div>
+
+            <div class="edu-badges-list">
+              <span class="edu-badge edu-badge-highlight"><i class="fas fa-square-root-alt"></i> Excellence in Mathematics</span>
+              <span class="edu-badge"><i class="fas fa-laptop-code"></i> Computer Science</span>
+              <span class="edu-badge"><i class="fas fa-book"></i> History &amp; Geography</span>
+            </div>
           </div>
         </div>
       </div>
@@ -106,8 +172,7 @@
     <p id="cprt"><b>Copyright © 2026 Yatharth Mishra. All rights reserved.</b></p>
     <p>All content on this website, including text, graphics, and design, is the intellectual property of Yatharth
       Mishra unless otherwise stated.</p>
-    <p id="fts">Privacy Policy | Terms of Use | Legal | Site Map</p>
-    <p id="ind">भारत</p>
+    <p id="ind" lang="hi">भारत</p>
   </footer>
 
 </body>

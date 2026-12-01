@@ -32,22 +32,20 @@
             <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Switch theme">
                 <i class="fas fa-moon"></i>
             </button>
-            <button class="nav-toggle" aria-label="Toggle navigation menu">
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="primary-navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
         </div>
 
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
+        <ul class="nav-links" id="primary-navigation">
+            <li><a href="index.html" aria-current="page">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="education.html">Education</a></li>
             <li><a href="skills.html">Skills</a></li>
             <li><a href="projects.html">Projects</a></li>
-            <li><a href="certifications.html">Certifications</a></li>
             <li><a href="resume.html">Resume</a></li>
-            <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
@@ -66,9 +64,9 @@
                 <h2 class="hero-role-title">
                     <span class="role-rotator" id="hero-role-rotator">
                         <span class="role-item active">Computer Science Undergraduate</span>
-                        <span class="role-item">Software &amp; Systems Developer</span>
-                        <span class="role-item">Problem Solver &amp; Tech Explorer</span>
-                        <span class="role-item">Badminton Enthusiast &amp; Flautist</span>
+                        <span class="role-item" aria-hidden="true">Software &amp; Systems Developer</span>
+                        <span class="role-item" aria-hidden="true">Problem Solver &amp; Tech Explorer</span>
+                        <span class="role-item" aria-hidden="true">Badminton Enthusiast &amp; Flautist</span>
                     </span>
                 </h2>
 
@@ -178,8 +176,7 @@
         <p id="cprt"><b>Copyright © 2026 Yatharth Mishra. All rights reserved.</b></p>
         <p>All content on this website, including text, graphics, and design, is the intellectual property of Yatharth
             Mishra unless otherwise stated.</p>
-        <p id="fts">Privacy Policy | Terms of Use | Legal | Site Map</p>
-        <p id="ind">भारत</p>
+        <p id="ind" lang="hi">भारत</p>
     </footer>
 
 </body>
