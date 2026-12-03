@@ -1,68 +1,82 @@
-# PERSONAL PORTFOLIO WEBSITE
+# Personal Portfolio Website — Yatharth Mishra
 
-This is my personal portfolio website built using HTML and CSS to showcase my profile, skills, education, and projects.
+A responsive multi-page personal portfolio website built with HTML5, CSS3, and vanilla JavaScript to showcase my academic journey, technical skills, projects, and resume.
 
-# Features
-- Home page with introduction
-- About Me section
-- Education details
-- Skills overview
-- Projects showcase
-- Contact information
+---
 
-## Technologies Used
-- HTML5
-- CSS3
-- GitHub Pages
+## Project Structure
+
+```text
+MyPortfolio Website/
+├── index.html          # Home page with hero, floating YM emblem, racing role rotator & overview
+├── about.html          # Personal background & philosophy
+├── education.html      # Academic timeline with structured milestone cards
+├── skills.html         # Technical skills & currently exploring stack
+├── projects.html       # Featured projects with GitHub links & View Snapshots modal
+├── resume.html         # Embedded PDF.js viewer + Interactive HTML resume view
+├── contact.html        # Social links & AJAX Formspree contact form
+├── css/
+│   └── style.css       # Unified responsive stylesheet (Light & Royal Blue Dark Mode)
+├── js/
+│   └── script.js       # Theme toggle, role rotator, PDF.js viewer, snapshot modal & form AJAX
+├── images/
+│   ├── logo-nav.png    # Transparent dark-script YM logo (Light Mode)
+│   ├── logobgless.png  # Transparent light-script YM logo (Dark Mode)
+│   ├── favicon.png     # Custom backgroundless YM browser tab icon
+│   └── snapshots/      # High-resolution project UI snapshots
+└── resume.pdf          # Official downloadable resume
+```
+
+---
 
 ## Features
-- Home page with introduction
-- About Me section
-- Education details
-- Skills overview
-- Projects
-- Contact information
 
-## What I Learned
-- Structuring multi-page websites
-- Using CSS Flexbox for layouts
-- Reusing a single CSS file across pages
-- Hosting a static website using GitHub Pages
+- **Dual Theme System (Light & Dark Mode):**
+  - **Light Mode:** Warm ivory/linen palette (`#f6f0ea`) with rose-mauve (`#8a4b55`) accents, **Kal Baffi** geometric body pattern, and **Pichwai** lotus footer pattern.
+  - **Dark Mode:** Royal Blue (`#060e24`) & Champagne Gold (`#f3d27a`) theme with **Ajrakh** star-medallion body pattern and **Pichwai** footer pattern.
+  - Top-right theme toggle with `localStorage` persistence and automatic logo switching.
+- **Custom Hero & Typography:**
+  - Floating right-side YM logo card with hover glow.
+  - Left-to-right racing-character role rotator (`Computer Science Undergraduate`, `Software & Systems Developer`, `Problem Solver & Tech Explorer`, `Badminton Enthusiast & Flautist`).
+  - Animated cloudy-beige serif accents on page headings.
+- **Structured Education Timeline:** Redesigned cards with institution headers, score/status pills, metadata tiles, and distinction badges.
+- **Projects & Snapshot Gallery:** Showcases *My Portfolio Website*, *RAG System*, and *Lift Tracker*, each with a **View Snapshots** modal displaying high-resolution screenshots.
+- **Universal Resume Viewer:** In-browser Mozilla PDF.js canvas viewer (with zoom & fit controls) paired with a toggleable Interactive HTML resume view and PDF download.
+- **Interactive Contact Form:** Seamless AJAX submission via Formspree with loading, success, and error states.
 
-## Below is the timeline for the project:
-# Phase 1 (18.01.26 - 10.02.26)
-Single personal webpage creation with use of HTML and CSS.
-Practicing with github.
-Exploring various new attributes.
-Modfying previous alignments and padding.
-Creation of a nav bar and footer.
-Created the 2nd webpage for 'Skills' section in navigation bar with initial details.
-Added various details .
-Modified the home page in a more formal way and revamped some more tweaks done.
-Added the first moving animation of this website.
-More webpages added. 
-Minor animation and more graphically advanced and appealing structures integerated.
-***************************PHASE 1, SUCCESSFULLY COMPLETED*********************************
+---
 
-# Phase 2 (02.06.26 - 13.08.26):
-Make GitHub and LinkedIn clickable
-Better Contact page
-Modern UI
-Animations
-Responsive Design
-Professional Touch
-Javascript
-Direct send message feature
-***************************PHASE 2, SUCCESSFULLY COMPLETED*********************************
+## Technologies Used
 
-# Phase3 (06.10.26):
-Resume addition
+- **Frontend:** HTML5, CSS3 (Custom Properties, Grid, Flexbox, SVG Data-URI Patterns), JavaScript (ES6+)
+- **Libraries & APIs:** Mozilla PDF.js, Font Awesome 6, Formspree
+- **Hosting:** GitHub Pages
 
+---
 
-===========================================================================================
-===========================================================================================
+## Development Timeline
 
-# Same project. Continuous evolution...
+### Phase 1 (18.01.26 – 10.02.26)
+- Initial single-page HTML/CSS portfolio setup and GitHub practice.
+- Added navigation bar, footer, and multi-page structure (`About`, `Education`, `Skills`, `Projects`, `Contact`).
+- Added initial hover and scroll animations.
+
+### Phase 2 (02.06.26 – 13.08.26)
+- Redesigned Contact page with clickable GitHub/LinkedIn cards and direct Formspree AJAX messaging.
+- Added responsive mobile navigation drawer, IntersectionObserver scroll reveals, and UI polish.
+
+### Phase 3 (06.10.26)
+- Added dedicated Resume page with embedded Mozilla PDF.js viewer and Interactive HTML resume view.
+
+### Phase 4 (28.11.26 – 03.12.26)
+- Rebuilt visual identity around the custom **YM** logo palette with a **Royal Blue & Gold** Dark Mode toggle.
+- Added custom transparent navbar/hero logos and backgroundless YM favicon.
+- Infused Indian heritage patterns (**Kal Baffi**, **Ajrakh**, and **Pichwai**).
+- Streamlined navigation by removing placeholder Blog & Certifications pages, redesigned Education cards, and added **Lift Tracker** with a **View Snapshots** gallery modal across all projects.
+
+---
+
+*Same project. Continuous evolution...*
 
 ## Author
-Yatharth Mishra
+**Yatharth Mishra**
