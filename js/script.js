@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
             }
             if (navLogoImg) navLogoImg.setAttribute('src', 'images/logo-nav.png');
-            if (heroLogoImg) heroLogoImg.setAttribute('src', 'images/logo.png');
+            if (heroLogoImg) heroLogoImg.setAttribute('src', 'images/logo-nav.png');
         }
     }
 
@@ -861,9 +861,90 @@ int* ptr = &val;  // ptr holds the memory address of val
         });
     }
 
+    // ===================================================
+    // 14. PROJECT SNAPSHOTS GALLERY MODAL
+    // ===================================================
+    const snapshotModal = document.getElementById('snapshot-modal');
+    const snapshotModalClose = document.getElementById('snapshot-modal-close');
+    const snapshotModalTitle = document.getElementById('snapshot-modal-title');
+    const snapshotModalBody = document.getElementById('snapshot-modal-body');
+    const snapshotButtons = document.querySelectorAll('.project-snapshot-btn');
+
+    const projectSnapshots = {
+        'portfolio': [
+            {
+                src: 'images/snapshots/portfolio-light.png',
+                caption: 'Light Mode — Warm Ivory & Rose-Mauve Theme'
+            },
+            {
+                src: 'images/snapshots/portfolio-dark.png',
+                caption: 'Dark Mode — Royal Blue & Gold Theme'
+            }
+        ],
+        'rag': [
+            {
+                src: 'images/snapshots/rag-anvay.png',
+                caption: 'Anvay RAG Assistant — Contextual Document Q&A Interface'
+            }
+        ],
+        'lift-tracker': [
+            {
+                src: 'images/snapshots/lift-tracker.png',
+                caption: 'Lift Tracker — Real-Time Elevator Status & Recommendations'
+            }
+        ]
+    };
+
+    if (snapshotModal && snapshotButtons.length > 0) {
+        snapshotButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-project');
+                const title = btn.getAttribute('data-title') || 'Project Snapshots';
+                const items = projectSnapshots[key] || [];
+
+                if (snapshotModalTitle) {
+                    snapshotModalTitle.innerHTML = `<i class="fas fa-images"></i> ${title} &mdash; Snapshots`;
+                }
+
+                if (snapshotModalBody) {
+                    snapshotModalBody.innerHTML = `
+                        <div class="snapshot-gallery">
+                            ${items.map(item => `
+                                <figure class="snapshot-figure">
+                                    <img src="${item.src}" alt="${item.caption}" loading="lazy">
+                                    <figcaption>${item.caption}</figcaption>
+                                </figure>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                snapshotModal.classList.add('active');
+                snapshotModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        const closeSnapshotModal = () => {
+            snapshotModal.classList.remove('active');
+            snapshotModal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        if (snapshotModalClose) snapshotModalClose.addEventListener('click', closeSnapshotModal);
+        snapshotModal.addEventListener('click', (e) => {
+            if (e.target === snapshotModal) closeSnapshotModal();
+        });
+    }
+
     // Global ESC Key Listener for all modals
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            if (snapshotModal && snapshotModal.classList.contains('active')) {
+                snapshotModal.classList.remove('active');
+                snapshotModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
             if (certModal && certModal.classList.contains('active')) {
                 certModal.classList.remove('active');
                 document.body.style.overflow = '';
